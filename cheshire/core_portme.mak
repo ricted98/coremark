@@ -38,7 +38,8 @@ endif
 ifeq ($(XLEN),32)
 	PORT_CFLAGS = -O3 -march=rv32imac_zba_zbb_zbs_zbc_zcb_zicsr_zifencei -mabi=ilp32 -Wall -Wextra -mcmodel=medany -fno-builtin-printf -funroll-all-loops -funswitch-loops -fpredictive-commoning -finline-functions -falign-functions=8 -falign-jumps=8 -falign-loops=8 
 else
-    PORT_CFLAGS = -O3 -march=rv64imafdc_zba_zbb_zbs_zbc_zcb_zicsr_zifencei -mabi=lp64d -Wall -Wextra -mcmodel=medany -fno-builtin-printf -funroll-all-loops -funswitch-loops -fgcse-after-reload -fpredictive-commoning -finline-functions -fipa-cp-clone -falign-functions=8 -falign-jumps=8 -falign-loops=8 --param max-inline-insns-auto=20
+    PORT_CFLAGS = -O3 -march=rv64imafdc_zba_zbb_zbc_zbs_zbkb_zbkc_zbkx_zicond_zfh_zicbom_zifencei -mabi=lp64d -Wall -Wextra -mcmodel=medany -static -std=gnu99 -ffast-math -fno-common -fno-builtin-printf -finline-functions \
+  					--param max-inline-insns-auto=20 --param inline-min-speedup=10 -funswitch-loops -funroll-all-loops -fgcse-after-reload -fpredictive-commoning -fipa-cp-clone -falign-jumps=8 -falign-functions=8 --param=l1-cache-line-size=32 --param=l1-cache-size=16
 endif
 
 FLAGS_STR = "$(PORT_CFLAGS) $(XCFLAGS) $(XLFLAGS) $(LFLAGS_END)"
